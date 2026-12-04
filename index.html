@@ -619,7 +619,7 @@ footer p{max-width:70ch}
 <script>
 /* ===== CONFIGURAÇÃO: edite aqui antes de publicar ===== */
 var CONFIG = {
-  checkoutUrl: "",            // link de pagamento (Hotmart, Kiwify, Eduzz, etc.). Vazio = os botões rolam até a oferta.
+  checkoutUrl: "https://pay.kiwify.com.br/i1Jg7r0", // link de pagamento. Todos os botões de compra abrem este link. Vazio = rolam até a oferta.
   priceOld:    "R$ 197,00",   // preço cheio, aparece riscado ("De R$ 197,00 por apenas R$ 67,00")
   priceNow:    "R$ 67,00",    // preço de venda (aparece na oferta e acima dos botões principais)
   priceInst:   "",            // parcelamento, ex.: "ou 12x de R$ 9,70". Vazio = oculto.
@@ -640,7 +640,6 @@ var CONFIG = {
   if(CONFIG.delivery){var dv=d.querySelector("[data-delivery]");if(dv)dv.textContent=CONFIG.delivery}
   if(CONFIG.checkoutUrl){
     d.querySelectorAll("[data-checkout]").forEach(function(a){
-      if(a.closest(".hero")||a.closest(".top")||a.closest(".dock")||a.closest(".final")){a.setAttribute("href","#oferta");return}
       a.setAttribute("href",CONFIG.checkoutUrl);a.setAttribute("target","_blank");a.setAttribute("rel","noopener");
     });
   }
